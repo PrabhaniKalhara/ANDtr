@@ -1,0 +1,7 @@
+@model Notice
+@{ ViewData["Title"] = "Notice details"; }
+<div class="page-heading"><a class="back-link" asp-action="Index">← Back to search results</a><p class="eyebrow">@Model.NoticeNumber · @Model.DatePublished.ToString("dd MMM yyyy")</p><h1>@Model.Title</h1><div class="tag-row"><span>@Model.Manufacturer</span><span>@Model.DeviceType</span><span>@Model.SeverityClass</span></div></div>
+<div class="detail-grid">
+    <section class="panel"><h2>Notice summary</h2><p>@Model.Summary</p><h2>Safety information</h2><p class="preline">@Model.SafetyInformation</p><h2>Recommended action</h2><p class="preline">@Model.RecommendedAction</p></section>
+    <aside class="panel side-panel"><h3>Notice attributes</h3><dl class="definition-list"><dt>Notice number</dt><dd>@Model.NoticeNumber</dd><dt>Device</dt><dd>@Model.DeviceName</dd><dt>Manufacturer</dt><dd>@Model.Manufacturer</dd><dt>Device type</dt><dd>@Model.DeviceType</dd><dt>Problem type</dt><dd>@Model.ProblemType</dd><dt>Severity / class</dt><dd>@Model.SeverityClass</dd><dt>Published</dt><dd>@Model.DatePublished.ToString("dd MMM yyyy")</dd></dl><a class="btn btn-primary btn-full" asp-controller="Reviews" asp-action="Create">Create risk review</a><p class="muted small">After creating a review, add this notice from the search results or review page.</p></aside>
+</div>
