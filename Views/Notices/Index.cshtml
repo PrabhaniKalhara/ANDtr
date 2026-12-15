@@ -1,0 +1,37 @@
+@model NoticeSearchViewModel
+@{ ViewData["Title"] = "Search notices"; var reviewOptions = ViewBag.Reviews as List<Review> ?? new List<Review>(); }
+<div class="page-heading"><div><p class="eyebrow">NOTICE DATASET</p><h1>Search notices</h1><p>Find manufacturer notices and safety information relevant to the device under review.</p></div></div>
+<section class="panel filter-panel">
+    <form method="get" asp-action="Index" class="filter-grid">
+        <div class="field wide"><label asp-for="SearchTerm">Keyword search</label><input asp-for="SearchTerm" class="form-control" placeholder="Device name, manufacturer, problem type or notice number" /></div>
+        <div class="field"><label asp-for="Manufacturer">Manufacturer</label><select asp-for="Manufacturer" class="form-control"><option value="">All manufacturers</option>@foreach (var value in Model.Manufacturers) { <option value="@value">@value</option> }</select></div>
+        <div class="field"><label asp-for="DeviceType">Device type</label><select asp-for="DeviceType" class="form-control"><option value="">All device types</option>@foreach (var value in Model.DeviceTypes) { <option value="@value">@value</option> }</select></div>
+        <div class="field"><label asp-for="SeverityClass">Severity / recall class</label><select asp-for="SeverityClass" class="form-control"><option value="">All classes</option>@foreach (var value in Model.SeverityClasses) { <option value="@value">@value</option> }</select></div>
+        <div class="field"><label asp-for="DateFrom">Published from</label><input asp-for="DateFrom" type="date" class="form-control" /></div>
+        <div class="field"><label asp-for="DateTo">Published to</label><input asp-for="DateTo" type="date" class="form-control" /></div>
+        <div class="filter-actions"><button class="btn btn-primary" type="submit">Search notices</button><a class="btn btn-secondary" asp-action="Index">Clear filters</a></div>
+    </form>
+</section>
+<div class="section-head"><h2>Search results <span class="count">@Model.Results.Count</span></h2><span class="muted">Showing up to 200 matching notices</span></div>
+@if (!Model.Results.Any())
+{
+    <div class="empty-state"><h3>No matching notices</h3><p>Try a different keyword or remove one of the filters.</p></div>
+}
+else
+{
+    <div class="notice-list">
+    @foreach (var notice in Model.Results)
+    {
+        <article class="notice-card">
+            <div class="notice-main"><div class="notice-meta"><span class="notice-number">@notice.NoticeNumber</span><span class="severity-chip @(notice.SeverityClass.Replace(" ", "").ToLowerInvariant())">@notice.SeverityClass</span><span class="muted">@notice.DatePublished.ToString("dd MMM yyyy")</span></div><h3><a asp-action="Details" asp-route-id="@notice.NoticeId">@notice.Title</a></h3><p>@notice.Summary</p><div class="tag-row"><span>@notice.Manufacturer</span><span>@notice.DeviceType</span><span>@notice.ProblemType</span></div></div>
+            <div class="notice-actions"><a class="btn btn-secondary btn-small" asp-action="Details" asp-route-id="@notice.NoticeId">View notice</a>
+                @if (reviewOptions.Any())
+                {
+                    <form asp-controller="Reviews" asp-action="AddNotice" method="post" class="quick-add"><input type="hidden" name="noticeId" value="@notice.NoticeId" /><select name="reviewId" aria-label="Choose review" class="form-control form-control-small">@foreach (var review in reviewOptions) { <option value="@review.ReviewId">@review.Title</option> }</select><button class="btn btn-primary btn-small" type="submit">Add</button></form>
+                }
+                else { <a class="btn btn-primary btn-small" asp-controller="Reviews" asp-action="Create">Create review</a> }
+            </div>
+        </article>
+    }
+    </div>
+}
