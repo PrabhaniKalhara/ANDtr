@@ -1,0 +1,4 @@
+@model ReviewComment
+@{ ViewData["Title"] = "Edit comment"; }
+<div class="page-heading"><a class="back-link" asp-action="Details" asp-route-id="@Model.ReviewNotice?.ReviewId">← Back to review</a><p class="eyebrow">EDIT COMMENT</p><h1>Update your comment</h1><p>Only the author can edit this comment. The edited date is recorded.</p></div>
+<div class="panel narrow-panel"><form asp-action="EditComment" method="post" class="form-stack"><input type="hidden" name="id" value="@Model.CommentId" /><div asp-validation-summary="All" class="validation"></div><label for="commentText">Comment</label><textarea id="commentText" name="commentText" class="form-control" rows="5" maxlength="3000">@Model.CommentText</textarea><div class="form-actions"><a class="btn btn-secondary" asp-action="Details" asp-route-id="@Model.ReviewNotice?.ReviewId">Cancel</a><button class="btn btn-primary" type="submit">Save changes</button></div></form></div>

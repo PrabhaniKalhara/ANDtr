@@ -1,0 +1,6 @@
+@model ReviewNotice
+@{ ViewData["Title"] = "Remove notice"; }
+<div class="confirm-card panel">
+    <div class="warning-symbol">!</div><h1>Remove this notice?</h1><p><strong>@Model.Notice?.Title</strong> will be removed from this review.</p><p class="muted">Its review-specific risk rating and all related comments will also be removed. The original notice remains in the notice dataset.</p>
+    <form asp-action="RemoveNotice" method="post"><input type="hidden" name="id" value="@Model.ReviewNoticeId" /><div class="form-actions"><a class="btn btn-secondary" asp-action="Details" asp-route-id="@Model.ReviewId">Cancel</a><button class="btn btn-danger" type="submit">Remove notice</button></div></form>
+</div>

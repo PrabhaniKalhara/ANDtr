@@ -1,0 +1,13 @@
+@model List<AppNotification>
+@{ ViewData["Title"] = "Notifications"; }
+<div class="page-heading heading-row"><div><p class="eyebrow">ACTIVITY CENTRE</p><h1>Notifications</h1><p>Customer activity on reviews shared by you.</p></div><form asp-action="MarkAllRead" method="post"><button class="btn btn-secondary" type="submit">Mark all as read</button></form></div>
+@if (!Model.Any()) { <div class="empty-state"><h3>You're all caught up</h3><p>New customer comments on your shared reviews will appear here.</p></div> }
+else
+{
+    <div class="panel notification-list">
+    @foreach (var item in Model)
+    {
+        <div class="notification-row @(item.IsRead ? "read" : "unread")"><span class="notification-dot"></span><div class="notification-body"><strong>@item.Message</strong><p class="muted small">@item.CreatedAt.ToLocalTime().ToString("dd MMM yyyy HH:mm") @if (item.Comment?.Author is not null) { <span>· Comment by @item.Comment.Author.FullName</span> }</p>@if (item.Comment?.ReviewNotice is not null) { <p>@item.Comment.CommentText</p> }@if (item.Comment?.ReviewNotice?.Review is not null) { <a class="small" asp-controller="Reviews" asp-action="Details" asp-route-id="@item.Comment.ReviewNotice.ReviewId">Open review</a> }</div><div>@if (!item.IsRead) { <form asp-action="MarkRead" method="post"><input type="hidden" name="id" value="@item.NotificationId" /><button type="submit" class="btn btn-quiet btn-small">Mark read</button></form> }</div></div>
+    }
+    </div>
+}
