@@ -1,0 +1,35 @@
+@model SharedReviewDetailsViewModel
+@{ ViewData["Title"] = "Shared review details"; var review = Model.Review; }
+<div class="page-heading"><a class="back-link" asp-action="Index">← Back to shared reviews</a><p class="eyebrow">SHARED REVIEW · @Model.Share.SharedAt.ToLocalTime().ToString("dd MMM yyyy")</p><h1>@review.Title</h1><p>@review.Description</p><p class="muted">Shared by @review.Employee?.FullName</p></div>
+<div class="notice-banner">You are viewing information shared specifically with your customer account. Other company reviews are not available here. Only the information selected by the employee is displayed.</div>
+<div class="section-head"><h2>Shared safety findings <span class="count">@review.Items.Count</span></h2></div>
+@if (!review.Items.Any()) { <div class="empty-state"><p>No safety notices have been added to this review.</p></div> }
+else
+{
+    <div class="review-items">
+    @foreach (var item in review.Items.OrderBy(i => i.Notice?.NoticeNumber))
+    {
+        <article class="panel review-item">
+            @if (Model.Share.IncludeNoticeDetails)
+            {
+                <p class="eyebrow">@item.Notice?.NoticeNumber · @(item.Notice?.DatePublished.ToString("dd MMM yyyy"))</p><h3>@item.Notice?.Title</h3><div class="tag-row"><span>@item.Notice?.Manufacturer</span><span>@item.Notice?.DeviceType</span><span>@item.Notice?.SeverityClass</span></div><h4>Safety information</h4><p class="preline">@item.Notice?.SafetyInformation</p>
+            }
+            else
+            {
+                <h3>Safety notice information</h3><p class="muted">The notice details were not selected for sharing.</p>
+            }
+            @if (Model.Share.IncludeRiskLevels) { <div class="risk-row"><strong>Risk level</strong><span class="risk-badge risk-@(item.RiskLevel.ToLowerInvariant())">@item.RiskLevel</span></div> }
+            @if (Model.Share.IncludeRecommendations) { <h4>Recommended actions</h4><p class="preline">@item.Notice?.RecommendedAction</p> }
+            @if (item.Comments.Any())
+            {
+                <div class="comment-section"><h4>Discussion</h4>
+                    @if (!item.Comments.Any()) { <p class="muted">No comments yet.</p> }
+                    @foreach (var comment in item.Comments.OrderBy(c => c.CreatedAt))
+                    { <div class="comment"><div class="comment-head"><strong>@comment.Author?.FullName <span class="comment-type">· @comment.CommentType</span></strong><span class="muted small">@comment.CreatedAt.ToLocalTime().ToString("dd MMM yyyy HH:mm") @if (comment.IsEdited) { <em>· edited</em> }</span></div><p class="preline">@comment.CommentText</p></div> }
+                </div>
+            }
+            <form asp-action="AddComment" method="post" class="comment-form"><input type="hidden" name="shareId" value="@Model.Share.ShareId" /><input type="hidden" name="reviewNoticeId" value="@item.ReviewNoticeId" /><label>Add a comment or question</label><textarea name="commentText" class="form-control" rows="2" maxlength="3000" placeholder="Write your comment..."></textarea><button class="btn btn-primary btn-small" type="submit">Post comment</button></form>
+        </article>
+    }
+    </div>
+}
