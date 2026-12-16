@@ -1,0 +1,16 @@
+@model List<ReviewShare>
+@{ ViewData["Title"] = "Shared reviews"; }
+<div class="page-heading"><p class="eyebrow">CUSTOMER WORKSPACE</p><h1>Shared reviews</h1><p>Safety findings that have been specifically shared with your organization.</p></div>
+@if (!Model.Any())
+{
+    <div class="empty-state"><div class="empty-icon">▤</div><h3>No shared reviews yet</h3><p>When an employee shares a review with your account, it will appear here.</p></div>
+}
+else
+{
+    <div class="review-grid">
+    @foreach (var share in Model)
+    {
+        <article class="panel review-card"><div class="review-card-top"><span class="status-chip status-active">Shared with you</span><span class="muted small">@share.SharedAt.ToLocalTime().ToString("dd MMM yyyy")</span></div><h3>@share.Review?.Title</h3><p>@share.Review?.Description</p><div class="review-stats"><span><strong>@(share.Review?.Items.Count ?? 0)</strong> notices</span><span>Shared by @(share.Review?.Employee?.FullName ?? "Safety team")</span></div><div class="card-actions"><a class="btn btn-primary btn-small" asp-action="Details" asp-route-id="@share.ShareId">View shared review</a></div></article>
+    }
+    </div>
+}
