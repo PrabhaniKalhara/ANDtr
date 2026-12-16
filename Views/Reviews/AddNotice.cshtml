@@ -1,0 +1,9 @@
+@model Review
+@{ ViewData["Title"] = "Add notice"; var notices = ViewBag.Notices as List<Notice> ?? new List<Notice>(); }
+<div class="page-heading"><a class="back-link" asp-action="Details" asp-route-id="@Model.ReviewId">← Back to review</a><p class="eyebrow">@Model.Title</p><h1>Add a notice</h1><p>Select a notice to include in this risk review.</p></div>
+<section class="panel"><div class="notice-list">
+@foreach (var notice in notices)
+{
+    <article class="notice-card"><div class="notice-main"><div class="notice-meta"><span class="notice-number">@notice.NoticeNumber</span><span class="severity-chip">@notice.SeverityClass</span></div><h3><a asp-controller="Notices" asp-action="Details" asp-route-id="@notice.NoticeId">@notice.Title</a></h3><p>@notice.Summary</p><div class="tag-row"><span>@notice.Manufacturer</span><span>@notice.DeviceType</span></div></div><form asp-action="AddNotice" method="post"><input type="hidden" name="reviewId" value="@Model.ReviewId" /><input type="hidden" name="noticeId" value="@notice.NoticeId" /><button type="submit" class="btn btn-primary btn-small">Add to review</button></form></article>
+}
+</div></section>

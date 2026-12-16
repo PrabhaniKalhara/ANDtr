@@ -1,0 +1,23 @@
+@model LoginViewModel
+@{ ViewData["Title"] = "Sign in"; }
+<div class="login-wrap">
+    <section class="login-card">
+        <div class="brand login-brand"><span class="brand-mark">AND</span><span>Safety Portal</span></div>
+        <p class="eyebrow">SECURE WORKSPACE</p>
+        <h1>Sign in to your account</h1>
+        <p class="muted">Access your safety reviews and shared findings.</p>
+        <form asp-action="Login" method="post" class="form-stack">
+            <input asp-for="ReturnUrl" type="hidden" />
+            <div asp-validation-summary="ModelOnly" class="validation"></div>
+            <label asp-for="Email">Email address</label>
+            <input asp-for="Email" class="form-control" autocomplete="username" placeholder="name@company.com" />
+            <span asp-validation-for="Email" class="validation"></span>
+            <label asp-for="Password">Password</label>
+            <input asp-for="Password" class="form-control" autocomplete="current-password" placeholder="Enter your password" />
+            <span asp-validation-for="Password" class="validation"></span>
+            <label class="check-row"><input asp-for="RememberMe" /> Remember me</label>
+            <button class="btn btn-primary btn-full" type="submit">Sign in</button>
+        </form>
+        <div class="login-help"><strong>Demo accounts</strong><br />Employee: employee@safetynotice.local / Employee@12345<br />Customer: customer@safetynotice.local / Customer@12345<br />Admin: admin@safetynotice.local / Admin@12345</div>
+    </section>
+</div>

@@ -1,0 +1,9 @@
+@model List<AdminUserRowViewModel>
+@{ ViewData["Title"] = "User management"; }
+<div class="page-heading heading-row"><div><p class="eyebrow">ADMINISTRATION</p><h1>User management</h1><p>Manage portal accounts and verify employee/customer access roles.</p></div><a class="btn btn-primary" asp-action="CreateUser">＋ Create account</a></div>
+<div class="panel table-panel"><div class="table-scroll"><table class="data-table"><thead><tr><th>Name</th><th>Email</th><th>Organization</th><th>Department</th><th>Role</th><th>Update role</th><th>Created</th></tr></thead><tbody>
+@foreach (var entry in Model)
+{
+    <tr><td><strong>@entry.User.FullName</strong><div class="muted small">@entry.User.EmployeeCode</div></td><td>@entry.User.Email</td><td>@entry.User.Organization</td><td>@entry.User.Department</td><td><span class="role-chip">@entry.Role</span></td><td><form asp-action="ChangeRole" method="post" class="inline-form"><input type="hidden" name="userId" value="@entry.User.Id" /><select class="form-control form-control-small" name="role"><option selected="@(entry.Role == "Employee")">Employee</option><option selected="@(entry.Role == "Customer")">Customer</option><option selected="@(entry.Role == "Admin")">Admin</option></select><button class="btn btn-secondary btn-small" type="submit">Save</button></form></td><td>@entry.User.CreatedAt.ToLocalTime().ToString("dd MMM yyyy")</td></tr>
+}
+</tbody></table></div></div>
